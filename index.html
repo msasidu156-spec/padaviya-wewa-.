@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පදවිය වැව | ඓතිහාසික උරුමය සහ සුන්දරත්වය</title>
+    <!-- Google Fonts: Noto Sans Sinhala & Abhaya Libre -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #0f4c5c;
+            --secondary-color: #1b7a8c;
+            --accent-color: #e36414;
+            --light-bg: #f4f8f9;
+            --dark-text: #1e293b;
+            --light-text: #ffffff;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Abhaya Libre', serif;
+        }
+
+        /* Navigation Bar */
+        header {
+            background: rgba(15, 76, 92, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--light-text);
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffb703;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(10, 35, 45, 0.65), rgba(15, 76, 92, 0.75)), 
+                        url('https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--light-text);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.4);
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 750px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: var(--light-text);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, background 0.3s;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(227, 100, 20, 0.4);
+        }
+
+        .btn:hover {
+            background-color: #c8520a;
+            transform: translateY(-3px);
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 70px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #64748b;
+            max-width: 650px;
+            margin: 0 auto 50px auto;
+            font-size: 1.05rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-bottom: 4px solid var(--secondary-color);
+        }
+
+        .stat-card h3 {
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* History Section */
+        .history-box {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .history-content h3 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .history-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+        .timeline-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Video Gallery Section */
+        .video-section {
+            background-color: #e6f0f2;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .video-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .video-embed-wrapper {
+            position: relative;
+            width: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 380px;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 380px;
+            background: linear-gradient(135deg, #0f4c5c 0%, #1b7a8c 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .play-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            border: 2px solid white;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-info h3 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .video-info p {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+
+        .fb-btn {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background: #1877F2;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .fb-btn:hover {
+            background: #145dbf;
+        }
+
+        /* Attractions Section */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .attraction-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .attraction-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--light-text);
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .history-box {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">🌊 පදවිය වැව</a>
+            <ul class="nav-links">
+                <li><a href="#about">හැඳින්වීම</a></li>
+                <li><a href="#history">ඉතිහාසය</a></li>
+                <li><a href="#videos">වීඩියෝ දර්ශන</a></li>
+                <li><a href="#attractions">සුවිශේෂී ස්ථාන</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>ඓතිහාසික පදවිය වැව</h1>
+        <p>රජරට වාරි ශිෂ්ටාචාරයේ අභිමානය, අක්කර දහස් ගණනක් සශ්‍රීක කරන පුරාණ මහා ජලාශය</p>
+        <a href="#videos" class="btn">වැවේ සුන්දර දර්ශන නරඹන්න</a>
+    </section>
+
+    <!-- Quick Stats -->
+    <div class="container" id="about" style="padding-bottom: 20px;">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>අක්කර 6,480</h3>
+                <p>ජල පෝෂක වපසරිය</p>
+            </div>
+            <div class="stat-card">
+                <h3>අක්කර අඩි 85,000</h3>
+                <p>සම්පූර්ණ ජල ධාරිතාව</p>
+            </div>
+            <div class="stat-card">
+                <h3>සැතපුම් 2.5</h3>
+                <p>වැව් බැම්මේ දිග</p>
+            </div>
+            <div class="stat-card">
+                <h3>මා ඔය</h3>
+                <p>ප්‍රධාන ජල මූලාශ්‍රය</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Section -->
+    <section class="container" id="history">
+        <h2 class="section-title">පදවිය වැවේ ඓතිහාසික කතාව</h2>
+        <p class="section-subtitle">වසර දහස් ගණනක් පුරා රජරට කෙත්වතු අස්වැද්දූ පුරාණ හෙළ වාරි තාක්ෂණයේ විශිෂ්ට නිර්මාණය</p>
+        
+        <div class="history-box">
+            <div class="history-content">
+                <h3>ආරම්භය සහ රාජ්‍ය අනුග්‍රහය</h3>
+                <p>
+                    අනුරාධපුර දිස්ත්‍රික්කයේ ඊසානදිග සීමාවේ පිහිටි <strong>පදවිය වැව</strong> ශ්‍රී ලංකාවේ පැරණිතම මෙන්ම විශාලතම වාරි කර්මාන්තවලින් එකකි. අතීතයේ මෙය <strong>"පදී වාපි" (Padi Vapi)</strong> හෙවත් <strong>"පදොන්නරු වැව"</strong> යන නම්වලින් හඳුන්වා ඇත. 
+                </p>
+                <p>
+                    වංශකතාවලට අනුව මෙම වැව මුලින්ම ඉදිකරන ලද්දේ <strong>සද්ධාතිස්ස රජතුමා (ක්‍රි.පූ. 137–119)</strong> විසින් බව සඳහන් වේ. පසුකාලීනව <strong>මහාසේන රජතුමා</strong> සහ <strong>දෙවන මොග්ගල්ලාන රජතුමා (ක්‍රි.ව. 535–555)</strong> විසින් මෙම වැව තවදුරටත් විශාල කර ප්‍රතිසංස්කරණය කරන ලදී.
+                </p>
+                <p>
+                    පොළොන්නරු යුගයේ <strong>මහා පරාක්‍රමබාහු රජතුමා (ක්‍රි.ව. 1153–1186)</strong> විසින් පදවිය වැව පූර්ණ ප්‍රතිසංස්කරණයකට ලක් කළ බව වැව් බැම්ම මත පිහිටුවා ඇති ශිලා ලේඛනයේ සඳහන් වේ. <em>"අහසින් වැටෙන එකදු දිය බිඳක්වත් ප්‍රයෝජනයට නොගෙන මුහුදට ගලා යාමට ඉඩ නොදිය යුතුය"</em> යන රජතුමාගේ උදාර දර්ශනය යථාර්ථයක් බවට පත් කළ ප්‍රධානතම ජලාශයක් ලෙස පදවිය වැව ඉතිහාසගත වී ඇත.
+                </p>
+                
+                <div class="timeline-badges">
+                    <span class="badge">🏛️ සද්ධාතිස්ස රජු - මූලික ඉදිකිරීම්</span>
+                    <span class="badge">👑 II වන මොග්ගල්ලාන රජු - පුළුල් කිරීම</span>
+                    <span class="badge">⚔️ මහා පරාක්‍රමබාහු රජු - මහා ප්‍රතිසංස්කරණය</span>
+                    <span class="badge">🌾 1950 දශකය - නවීන ජනපද ව්‍යාපාරය</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Gallery Section -->
+    <section class="video-section" id="videos">
+        <div class="container">
+            <h2 class="section-title">පදවිය වැවේ සුන්දර වීඩියෝ දර්ශන</h2>
+            <p class="section-subtitle">වැවේ සුන්දරත්වය, වාන් දමන අවස්ථා සහ අවට පරිසරයේ අසිරිය විදහා දැක්වෙන වීඩියෝ එකතුව</p>
+
+            <div class="video-grid">
+                
+                <!-- Video 1: Facebook Reel Embed -->
+                <div class="video-card">
+                    <div class="video-embed-wrapper">
+                        <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1657077889773464%2F&show_text=false&width=267&t=0" 
+                                width="267" height="476" style="border:none;overflow:hidden" 
+                                scrolling="no" frameborder="0" allowfullscreen="true" 
+                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                        </iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>පදවිය වැවේ අසිරිය (Reel)</h3>
+                        <p>පදවිය වැවේ සුන්දර දසුන් ඇතුළත් විශේෂ වීඩියෝ පටය.</p>
+                        <a href="https://www.facebook.com/reel/1657077889773464/?app=fbl" target="_blank" class="fb-btn">Facebook හි නරඹන්න ↗</a>
+                    </div>
+                </div>
+
+                <!-- Video 2: Facebook Share Video 1 -->
+                <div class="video-card">
+                    <div class="video-placeholder">
+                        <div class="play-icon">▶</div>
+                        <h4>පදවිය වැව - විශේෂ දර්ශන 01</h4>
+                        <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.9;">මෙම වීඩියෝව Facebook හරහා සෘජුවම නැරඹීමට පහත බොත්තම ඔබන්න.</p>
+                    </div>
+                    <div class="video-info">
+                        <h3>වැව් තාවුල්ලේ සුන්දරත්වය</h3>
+                        <p>පදවිය වැව සහ අවට පරිසරයේ සුන්දර දර්ශන ඇතුළත් වීඩියෝව.</p>
+                        <a href="https://www.facebook.com/share/v/1HL224EMfG/" target="_blank" class="fb-btn">Facebook හි වීඩියෝව නරඹන්න ↗</a>
+                    </div>
+                </div>
+
+                <!-- Video 3: Facebook Share Reel 2 -->
+                <div class="video-card">
+                    <div class="video-placeholder" style="background: linear-gradient(135deg, #1b7a8c 0%, #e36414 100%);">
+                        <div class="play-icon">▶</div>
+                        <h4>පදවිය වැව - විශේෂ දර්ශන 02</h4>
+                        <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.9;">මෙම Reel වීඩියෝව Facebook හරහා සෘජුවම නැරඹීමට පහත බොත්තම ඔබන්න.</p>
+                    </div>
+                    <div class="video-info">
+                        <h3>රජරට වාරි අභිමානය (Reel)</h3>
+                        <p>පදවිය වැවේ ජල කඳ සහ සොබා සෞන්දර්යය විදහා දැක්වෙන වීඩියෝව.</p>
+                        <a href="https://www.facebook.com/share/r/1N5RTG5F4n/" target="_blank" class="fb-btn">Facebook හි Reel නරඹන්න ↗</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Attractions Section -->
+    <section class="container" id="attractions">
+        <h2 class="section-title">වැව ආශ්‍රිත සුවිශේෂී ස්ථාන</h2>
+        <p class="section-subtitle">පදවිය වැව නැරඹීමට පැමිණෙන ඔබට දැකබලා ගත හැකි ඓතිහාසික සහ පාරිසරික ස්ථාන</p>
+        
+        <div class="attractions-grid">
+            <div class="attraction-card">
+                <h3>📜 පරාක්‍රමබාහු ශිලා ලේඛනය</h3>
+                <p>වැව් බැම්ම මත පිහිටුවා ඇති ඓතිහාසික ටැම් ලිපියයි. මහා පරාක්‍රමබාහු රජතුමා විසින් වැව ප්‍රතිසංස්කරණය කළ බව මෙහි සඳහන් වේ.</p>
+            </div>
+            <div class="attraction-card">
+                <h3>🌉 පැරණි බිසෝකොටුව සහ සොරොව්ව</h3>
+                <p>පුරාණ හෙළ ඉංජිනේරුවන්ගේ විශිෂ්ට ජල පාලන තාක්ෂණය ලොවටම පෙන්වන පැරණි ගල් සොරොව්ව සහ බිසෝකොටුව අදටත් දැකගත හැකිය.</p>
+            </div>
+            <div class="attraction-card">
+                <h3>🌅 සැඳෑ සමයේ වැව් බැම්ම</h3>
+                <p>සැතපුම් දෙකහමාරක් පමණ දිගැති වැව් බැම්ම මත සිට සැඳෑ හිරු බැස යන දසුන සහ දියකාවුන් ඇතුළු පක්ෂීන් නැරඹීම ඉතා මනරම් අත්දැකීමකි.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 පදවිය වැව (Padaviya Tank) - රජරට ඓතිහාසික වාරි උරුමය. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+</body>
+</html>
